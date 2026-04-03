@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priyans0927N</title>
+    <link rel="Photo" href="./assets/favicon.jpeg">
+</head>
+<body>
+    <h1 id="title">Priyans0927N</h1>
+    <nav>
+        <a href="#" onclick="go('home', event)">[home]</a>
+        <a href="#" onclick="go('projects', event)">[projects]</a>
+        <a href="#" onclick="go('contact', event)">[contact]</a>
+    </nav>
+    <div style="max-width: 450px;">
+        <div id="home">
+            <p>hi! i'm <strong>Priyanshu Raj</strong>, an undergrad, majoring in ece.<br>
+                and i like computers of all sorts.</p>
+            <p>when i’m not hitting the books, i’m probably arguing with my code until one of us gives up.</p>
+            <p>ping me at <i>rajpriyanshu5973@gmail.com</i> if you want to talk tech or ideas.</p>
+            <p><small>(c) <span id="yr"></span> Priyans0927N.</small></p>
+        </div>
+        <div id="projects" style="display:none">
+            <p>
+                <a href="https://github.com/priyanshuraj588/PacMan"><strong>pacMan</strong></a><br>
+                A simple Pac-Man clone built with Java Swing for learning and fun.
+The game features grid-based movement, walls, and smooth controls in a classic retro style.<br>
+.....
+            </p>
+        </div>
+        <div id="contact" style="display:none">
+            <p>sent from a linux machine</p>
+            <p>
+                pgp:<a></a><br>
+                mail: <a href="mailto:rajpriyanshu5973@gmail.com">rajpriyanshu5973@gmail.com</a><br>
+                cv: <a href="./assets/Profile.pdf">download resume</a><br>
+                loc: IST (UTC+05:30)
+            </p>
+            <p><small>status: learning | open to opportunities</small></p>
+        </div>
+    </div>
+    <script>
+        document.getElementById('yr').innerText = new Date().getFullYear();
+        function go(id, event){
+            event.preventDefault();
+            var title = document.getElementById('title');
+
+            if(id === 'home'){
+                title.innerText = 'Priyans0927N';
+            }
+            else if(id === 'projects'){
+                title.innerText = 'projects';
+            }
+            else{
+                title.innerText = 'contact';
+            }
+
+            var sections = ['home', 'projects', 'contact'];
+            for(var i=0; i<sections.length; i++){
+                var x = sections[i];
+                document.getElementById(x).style.display = (x === id) ? 'block' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>
